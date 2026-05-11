@@ -1,0 +1,49 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+/.claude/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (DO NOT commit secrets)
+.env
+.env.local
+.env*.local
+.env.development
+.env.production
+
+# typescript
+*.tsbuildinfo
+
+// documentation
+BACKEND_REFERENCE.md
+FRONTEND_ARCHITECTURE.md
