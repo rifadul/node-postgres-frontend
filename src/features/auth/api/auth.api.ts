@@ -23,7 +23,7 @@ export const authApi = {
   },
 
   async logout(): Promise<void> {
-    await apiClient.post<ApiEnvelope<null>>("/auth/logout");
+    await apiClient.post<ApiEnvelope<null>>("/auth/logout", {});
     clearCsrf();
   },
 

@@ -67,7 +67,13 @@ apiClient.interceptors.response.use(
         await refreshSession(apiClient);
         return apiClient(original);
       } catch (refreshErr) {
-        if (typeof window !== "undefined") {
+        const refreshStatus = axios.isAxiosError(refreshErr)
+          ? refreshErr.response?.status
+          : undefined;
+        if (
+          typeof window !== "undefined" &&
+          (refreshStatus === 401 || refreshStatus === 403)
+        ) {
           window.dispatchEvent(new CustomEvent(AUTH_EXPIRED_EVENT));
         }
         throw refreshErr;

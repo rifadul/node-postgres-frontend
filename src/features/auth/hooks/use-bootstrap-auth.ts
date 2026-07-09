@@ -1,5 +1,6 @@
 "use client";
 
+import axios from "axios";
 import { useEffect, useRef } from "react";
 import { apiClient } from "@/lib/axios/client";
 import { useAuthStore } from "../store/auth.store";
@@ -22,12 +23,15 @@ export function useBootstrapAuth(): void {
       }
 
       try {
-        await apiClient.post("/auth/refresh-token", null, {
-          _skipRefresh: true,
-        });
+        await apiClient.post("/auth/refresh-token", {}, { _skipRefresh: true });
         setStatus("authenticated");
-      } catch {
-        reset();
+      } catch (err) {
+        const status = axios.isAxiosError(err) ? err.response?.status : undefined;
+        if (status === 401 || status === 403) {
+          reset();
+        } else {
+          setStatus("authenticated");
+        }
       }
     })();
   }, []);
